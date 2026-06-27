@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Listado de Reservas</title>
+
+<style>
+
+body{
+
+font-family:Arial;
+background:#f2f2f2;
+margin:40px;
+
+}
+
+h1{
+
+color:#0d6efd;
+
+}
+
+table{
+
+width:100%;
+border-collapse:collapse;
+background:white;
+
+}
+
+th{
+
+background:#0d6efd;
+color:white;
+padding:10px;
+
+}
+
+td{
+
+border:1px solid #ddd;
+padding:10px;
+text-align:center;
+
+}
+
+a{
+
+text-decoration:none;
+
+}
+
+.nuevo{
+
+background:green;
+color:white;
+padding:8px 15px;
+border-radius:5px;
+
+}
+
+.editar{
+
+background:orange;
+color:white;
+padding:5px 10px;
+border-radius:5px;
+
+}
+
+.eliminar{
+
+background:red;
+color:white;
+padding:5px 10px;
+border-radius:5px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>📅 Listado de Reservas</h1>
+
+<a class="nuevo" href="{% url 'reservas:reserva_create' %}">
+
+Nueva Reserva
+
+</a>
+
+<br><br>
+
+<table>
+
+<tr>
+
+<th>Usuario</th>
+<th>Libro</th>
+<th>Fecha Reserva</th>
+<th>Fecha Devolución</th>
+<th>Estado</th>
+<th>Acciones</th>
+
+</tr>
+
+{% for reserva in reservas %}
+
+<tr>
+
+<td>{{ reserva.usuario.username }}</td>
+
+<td>{{ reserva.libro.titulo }}</td>
+
+<td>{{ reserva.fecha_reserva }}</td>
+
+<td>{{ reserva.fecha_devolucion }}</td>
+
+<td>{{ reserva.estado }}</td>
+
+<td>
+
+<a class="editar"
+href="{% url 'reservas:reserva_update' reserva.id %}">
+
+Editar
+
+</a>
+
+<a class="eliminar"
+href="{% url 'reservas:reserva_delete' reserva.id %}">
+
+Eliminar
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="6">
+
+No existen reservas registradas.
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+
+</html>

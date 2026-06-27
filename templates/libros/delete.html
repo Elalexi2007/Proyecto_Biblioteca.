@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Eliminar Libro</title>
+
+<style>
+
+body{
+
+font-family:Arial;
+background:#f2f2f2;
+margin:40px;
+
+}
+
+.caja{
+
+background:white;
+padding:20px;
+width:500px;
+border-radius:10px;
+
+}
+
+button{
+
+background:red;
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:5px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="caja">
+
+<h1>Eliminar Libro</h1>
+
+<p>
+
+¿Está seguro de eliminar el libro?
+
+</p>
+
+<h3>
+
+{{ object.titulo }}
+
+</h3>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<button type="submit">
+
+Eliminar
+
+</button>
+
+</form>
+
+<br>
+
+<a href="{% url 'libros:libro_list' %}">
+
+Cancelar
+
+</a>
+
+</div>
+
+</body>
+
+</html>
